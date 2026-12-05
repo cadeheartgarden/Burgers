@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cade's Burger Reviews</title>
 <style>
-  /* Matches the reference: default Times, 40px indent on desktop, full-width text */
   body {
     margin: 8px;
     background: #fff;
@@ -15,26 +14,47 @@
     line-height: normal;
   }
   a, a:visited, a:hover, a:active { color: #000; }
-  .in { margin-left: 40px; margin-top: 28px; }
+  .in { margin-left: 40px; }
   p { margin: 0 0 1em; }
   .dash { margin: 1em 0; white-space: nowrap; overflow: hidden; }
   .section { font-style: italic; }
   .date { font-style: italic; text-decoration: underline; }
 
-  /* Star key stays pinned at the top while scrolling */
-  .key {
-    position: sticky;
+  /* Header: title bounces around like an old DVD screensaver */
+  .bounce-box {
+    position: relative;
+    height: 140px;
+    overflow: hidden;
+    margin: 8px 0 1em;
+  }
+  #title {
+    position: absolute;
+    left: 0;
     top: 0;
-    background: #fff;
-    padding: 6px 0;
-    margin-bottom: 1em;
-    z-index: 1;
+    white-space: nowrap;
+    will-change: transform;
   }
 
-  /* Phones: smaller indent, like the reference on mobile */
+  /* Star ratings move up and down like a wave */
+  .stars { white-space: nowrap; }
+  .stars span {
+    display: inline-block;
+    animation: wave 1.4s ease-in-out infinite;
+  }
+  @keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Phones */
   @media (max-width: 600px) {
     body { font-size: 17px; }
     .in { margin-left: 18px; }
+    .bounce-box { height: 110px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stars span { animation: none; }
   }
 
   /* Burger page counter */
@@ -68,36 +88,26 @@
 
 <div class="in">
 
-<p>"Cade's Burger Reviews"</p>
+<div class="bounce-box" id="bounceBox">
+  <span id="title">"Cade's Burger Reviews"</span>
+</div>
 
-<p>
-Feel free to contact me at cade@cadesburgerreviews.com<br>
-page design borrowed from: <a href="https://19933.biz/manhattanartreview.html">where I stole this format from</a>
-</p>
+<p>Feel free to contact me at cade@cadesburgerreviews.com</p>
 
 </div>
 
 <div class="dash">----------------------------------------------------</div>
 
-<div class="in" style="margin-top:0">
+<div class="in">
 
 <p class="section">Reviews</p>
-
-<div class="key">
-Key<br>
-***** Great<br>
-**** Good<br>
-*** Okay<br>
-** Bad<br>
-* Awful
-</div>
 
 <!--
   =========================================================
   HOW TO ADD A REVIEW
   1. Copy this block:
 
-  <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Name+New+York">Restaurant Name</a> - ****<br>
+  <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+Name+New+York">Restaurant Name</a> - <span class="stars">****</span><br>
   Your review text.</p>
 
   2. Paste it right under the date it belongs to.
@@ -106,13 +116,19 @@ Key<br>
   <p class="date">12/12/2026</p>
 
   Half stars: ***.5
+  Any stars inside <span class="stars"> </span> will wave.
   =========================================================
 -->
 
+<p class="date">12/5/2026</p>
+
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Burger+by+Day+Grand+St+Bowery+New+York">Burger by Day</a> - <span class="stars">*.5</span><br>
+The Chinese cigarettes are flowing. I received another pack and this burger as payment for helping move a TV from one apartment to the next. To start, Huanghelou <span class="stars">***.5</span>. This burger was not great. Mediocre meat smashed into another dimension. The potato bun&mdash;again, in my opinion the preeminent burger bun&mdash;was still connected on one side, which gave me pause. This lunatic sitting next to us thanked my friend twice after he ran out of the store to give some previous patrons a piece of jewelry they&rsquo;d dropped. Are you the patriarch of the universe? I had a decent strawberry shake; more places should do shakes. I&rsquo;m still kicking myself for forgetting to grab a handful of matches on the way out from The Flower Shop. Life is good.</p>
+
 <p class="date">12/4/2026</p>
 
-<p><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Flower+Shop+Lower+East+Side+New+York">The Flower Shop</a> - ***<br>
-I&rsquo;m starting my first review off strong, still slightly half-cocked from last night and not quite firing on all cylinders. This burger is totally alright. It&rsquo;s the type of burger your dad would love; it wants to be a pub burger, but can&rsquo;t let go of a somewhat millennial sensibility of what an expensive burger should be. The sesame brioche bun was surprisingly not dry&mdash;I&rsquo;m generally averse to these sorts of things. The patty was leaning towards rare, which gave me a feeling of cavalier indifference when my friend pointed it out. It had caramelized onions, a rote cheat code at this point, though I&rsquo;m still partial to them. It came out to around $21 with fries, not a complete highway robbery by this city&rsquo;s standards. You know a burger is really punching up when they need to serve it with multiple ramekins of novel sauces. The fries were amazing in a quintessential way. This place feels like it should be in LA, or maybe some highway tiki-themed restaurant in a strip mall in Nebraska. Two Miller Lites on an empty stomach might have clouded my judgement, but it was passably pleasant. I stepped outside and had a Tianzi Chinese cigarette my friend gave me after eating and before paying. Tianzi translates to &ldquo;Son of Heaven&rdquo;, so fucking sweet. **** on the cigarette. My clouded first review could be a terrible first impression, but it&rsquo;s probably better to start with the bar at the floor.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Flower+Shop+Lower+East+Side+New+York">The Flower Shop</a> - <span class="stars">***</span><br>
+I&rsquo;m starting my first review off strong, still slightly half-cocked from last night and not quite firing on all cylinders. This burger is totally alright. It&rsquo;s the type of burger your dad would love; it wants to be a pub burger, but can&rsquo;t let go of a somewhat millennial sensibility of what an expensive burger should be. The sesame brioche bun was surprisingly not dry&mdash;I&rsquo;m generally averse to these sorts of things. The patty was leaning towards rare, which gave me a feeling of cavalier indifference when my friend pointed it out. It had caramelized onions, a rote cheat code at this point, though I&rsquo;m still partial to them. It came out to around $21 with fries, not complete highway robbery by this city&rsquo;s standards. You know a burger is really punching up when they need to serve it with multiple ramekins of novel sauces. The fries were amazing in a quintessential way. This place feels like it should be in LA, or maybe some highway tiki-themed restaurant in a strip mall in Nebraska. Two Miller Lites on an empty stomach might have clouded my judgement, but it was passably pleasant. I stepped outside and had a Tianzi Chinese cigarette my friend gave me after eating and before paying. Tianzi translates to &ldquo;Son of Heaven&rdquo;, so fucking sweet. <span class="stars">****</span> on the cigarette. My clouded first review could be a terrible first impression, but it&rsquo;s probably better to start with the bar at the floor.</p>
 
 </div>
 
@@ -120,6 +136,39 @@ I&rsquo;m starting my first review off strong, still slightly half-cocked from l
 <div class="counter" id="counter"></div>
 
 <script>
+  // Wave: split each star rating into letters with staggered timing
+  document.querySelectorAll('.stars').forEach(function (el) {
+    var text = el.textContent;
+    el.textContent = '';
+    text.split('').forEach(function (ch, i) {
+      var s = document.createElement('span');
+      s.textContent = ch;
+      s.style.animationDelay = (i * 0.12) + 's';
+      el.appendChild(s);
+    });
+  });
+
+  // DVD-style bouncing title
+  (function () {
+    var box = document.getElementById('bounceBox');
+    var t = document.getElementById('title');
+    var x = 10, y = 10, dx = 1.2, dy = 0.9;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function step() {
+      var maxX = box.clientWidth - t.offsetWidth;
+      var maxY = box.clientHeight - t.offsetHeight;
+      x += dx; y += dy;
+      if (x <= 0) { x = 0; dx = Math.abs(dx); }
+      if (x >= maxX) { x = Math.max(0, maxX); dx = -Math.abs(dx); }
+      if (y <= 0) { y = 0; dy = Math.abs(dy); }
+      if (y >= maxY) { y = Math.max(0, maxY); dy = -Math.abs(dy); }
+      t.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+
+  // Burger counter
   (function () {
     var box = document.getElementById('counter');
     function show(num) {
