@@ -32,8 +32,6 @@
     top: 0;
     z-index: 50;
     pointer-events: none;
-    background: #fff;
-    padding: 0 4px;
     white-space: nowrap;
     will-change: transform;
   }
@@ -85,6 +83,12 @@
   @media (max-width: 600px) {
     body { font-size: 17px; }
     .in { margin-left: 18px; }
+    /* chess boards half size, side by side */
+    .boards { gap: 12px; flex-wrap: nowrap; }
+    .cb-wrap { width: calc(50% - 6px); }
+    .cb-label, .cb-status { font-size: 13px; }
+    .cb-wrap button { font-size: 11px; padding: 1px 4px; }
+    .cb-rank, .cb-file { font-size: 7px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -126,13 +130,11 @@
   <span id="title">"Cade's Burger Reviews"</span>
   <div class="boards">
     <div class="cb-wrap">
-      <p class="cb-label">Play the computer</p>
       <div id="playBoard"></div>
       <div class="cb-status" id="playStatus"></div>
       <button id="playReset">Reset</button>
     </div>
     <div class="cb-wrap">
-      <p class="cb-label">Puzzles</p>
       <div id="puzBoard"></div>
       <div class="cb-status" id="puzStatus"></div>
       <button id="puzRetry">Retry</button>
@@ -614,19 +616,19 @@ function makeBoard(el, opts) {
 /* ---- Board 2: puzzles (every answer checked by the solver) ---- */
 (function () {
   var PUZ = [
-    ['6k1/5ppp/8/8/8/8/5PPP/3R2K1 w', 1],
-    ['6rk/6pp/8/6N1/8/8/8/6K1 w', 1],
-    ['r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w', 1],
-    ['rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b', 1],
-    ['r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w', 1],
-    ['2r3k1/5ppp/8/8/8/8/5PPP/2R1R1K1 w', 1],
-    ['r5k1/5ppp/8/8/8/8/5PPP/R1R3K1 w', 1],
-    ['6k1/5ppp/8/8/8/8/1B3PPP/3R2K1 w', 1],
-    ['k7/8/1K6/8/8/8/8/7R w', 1],
-    ['7k/8/6K1/8/8/8/8/Q7 w', 1],
     ['5r1k/6pp/7N/8/8/1Q6/6PP/6K1 w', 2],
-    ['6k1/8/6K1/8/8/8/8/7R w', 2],
-    ['7k/8/8/8/8/8/R7/1R5K w', 2]
+    ['3k4/8/3p4/2rQ4/2NbB3/6K1/8/8 w', 2],
+    ['8/1p6/2p4k/5Q2/2N5/2P5/6K1/8 w', 3],
+    ['8/8/4Np2/1p6/2K2R2/8/8/k7 w', 2],
+    ['8/4p3/3R4/5pn1/8/p2K2QN/1k6/8 w', 3],
+    ['2B5/7p/6pK/2p5/2n4k/8/6R1/2N5 w', 2],
+    ['8/7k/P1R5/8/1p4K1/2R5/8/4n3 w', 3],
+    ['8/8/6k1/R7/2pK1Q2/2N5/2b2r2/8 w', 2],
+    ['8/1p2k1K1/8/7R/5p2/5R2/8/1B6 w', 3],
+    ['4k3/7K/8/n1Q5/8/6N1/2B5/b7 w', 2],
+    ['2k5/6p1/8/3p2R1/8/1Kn5/8/4Q3 w', 3],
+    ['8/7k/8/8/n1Q3p1/3R4/2K4n/4r1R1 w', 3],
+    ['4Q1r1/1K3n2/4p3/2k5/3p4/N7/2P5/8 w', 3]
   ];
   var idx = 0, st, left, me, busy = false, solved = false;
   var status = document.getElementById('puzStatus');
@@ -639,12 +641,15 @@ function makeBoard(el, opts) {
       if (CB.forces(after, left)) {
         st = after; board.render();
         if (!CB.legal(st).length) { solved = true; status.textContent = 'Solved! Checkmate.'; return; }
-        left--; busy = true; status.textContent = 'Correct, keep going...';
+        left--; busy = true; status.textContent = 'Correct...';
         setTimeout(function () {
-          var replies = CB.legal(st);
-          st = CB.make(st, replies[Math.floor(Math.random() * replies.length)]);
+          var replies = CB.legal(st), tough = replies.filter(function (r) {
+            return left < 2 || !CB.mateIn(CB.make(st, r), left - 1);
+          });
+          var pool = tough.length ? tough : replies;
+          st = CB.make(st, pool[Math.floor(Math.random() * pool.length)]);
           busy = false; board.render();
-          status.textContent = 'Now finish it: mate in ' + left;
+          status.textContent = 'Your move';
         }, 500);
       } else {
         var before = st;
@@ -657,7 +662,7 @@ function makeBoard(el, opts) {
   function load(i) {
     idx = (i + PUZ.length) % PUZ.length;
     st = CB.load(PUZ[idx][0]); left = PUZ[idx][1]; me = st.turn; busy = false; solved = false;
-    status.textContent = 'Puzzle ' + (idx + 1) + ' of ' + PUZ.length + ': ' + (me === 'w' ? 'White' : 'Black') + ' to move, mate in ' + left;
+    status.textContent = (me === 'w' ? 'White' : 'Black') + ' to move';
     board.render();
   }
   document.getElementById('puzRetry').addEventListener('click', function () { load(idx); });
