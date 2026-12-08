@@ -608,6 +608,7 @@ function makeBoard(el, opts) {
       a.textContent = 'knighty night';
       status.textContent = '';
       status.appendChild(a);
+      setTimeout(function () { window.location.href = a.href; }, 1500);
     }
     board.render();
     return true;
